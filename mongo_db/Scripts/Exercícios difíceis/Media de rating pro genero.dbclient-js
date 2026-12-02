@@ -1,0 +1,5 @@
+// Active: 1796165916660@@cluster0.grbcubm.mongodb.net@443@sample_mflix
+db("sample_mflix").collection("movies").aggregate([
+    {$unwind: "$genres"},
+    {$group: {_id: "$genres", media: {$avg: "$imdb.rating"}}}
+])
