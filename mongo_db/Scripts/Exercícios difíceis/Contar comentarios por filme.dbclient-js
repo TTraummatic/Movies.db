@@ -1,0 +1,13 @@
+// Active: 1796343317314@@cluster0.grbcubm.mongodb.net@443@sample_mflix
+db("sample_mflix").collection("movies").aggregate([
+    {$lookup: {
+        from: "comments",
+        localField: "_id",
+        foreignField: "movie_id",
+        as: "comentarios"
+    }},
+    {$project: {
+        title: 1,
+        quantidade: {$size: "comentarios"}
+    }}
+])

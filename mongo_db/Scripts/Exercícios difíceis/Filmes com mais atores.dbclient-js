@@ -1,0 +1,9 @@
+// Active: 1796343317314@@cluster0.grbcubm.mongodb.net@443@sample_mflix
+db("sample_mflix").collection("movies").aggregate([
+    {$project: {
+        title: 1,
+        quantidade: {$size: {$ifNul: ["$cast", []]}}
+    }},
+    {$sort: {quantidade: -1}},
+    {$limit: 10}
+])

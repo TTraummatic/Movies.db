@@ -1,0 +1,7 @@
+// Active: 1796343317314@@cluster0.grbcubm.mongodb.net@443@sample_mflix
+db("sample_mflix").collection("movies").aggregate([
+    {$unwind: "$directors"},
+    {$group: {_id: "$directors", filmes: {$sum: 1}}},
+    {$sort: {filmes: -1}},
+    {$limit: 5}
+])

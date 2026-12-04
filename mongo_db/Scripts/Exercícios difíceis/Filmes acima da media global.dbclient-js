@@ -1,0 +1,14 @@
+// Active: 1796343317314@@cluster0.grbcubm.mongodb.net@443@sample_mflix
+db("sample_mflix").collection("movies").aggregate([
+    {$group: {_d: null, media: {$avg: "$imdb.rating"}}},
+    {$lookup: {
+        from: "movies",
+        pipeline: [
+            {$match: {"imdb.rating": {$exists: true}}}
+        ],
+        as: "filmes"
+    }},
+    {$unwind: "$filmes"},
+    {$match: {$expr: {$gt: ["$filmes.imdb.rating", "$media"]}}},
+    {$project: {title: "$filmes.title", rating: "$filmes.imdb.rating"}}
+])
